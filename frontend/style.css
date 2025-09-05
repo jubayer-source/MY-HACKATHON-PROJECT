@@ -1,0 +1,299 @@
+/* General Body and Container Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    padding-top: 60px; /* Default padding for fixed navbar */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Navigation Bar for Homepage --- */
+.navbar {
+    background-color: #176B87;
+    color: white;
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.navbar li {
+    margin-left: 25px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #DAF5FF;
+}
+
+/* --- Hero Section with Background Image --- */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('medical_bg.jpeg') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 10rem 0;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Search Box */
+.search-box {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+#search-input {
+    padding: 12px 18px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 50px 0 0 50px;
+    width: 350px;
+    max-width: 80%;
+    outline: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#search-button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0 50px 50px 0;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#search-button:hover {
+    background-color: #0056b3;
+}
+
+/* --- About Section --- */
+.about-section {
+    padding: 4rem 0;
+    text-align: center;
+    background-color: #fff;
+}
+
+.about-section h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #176B87;
+}
+
+/* --- Login Page Styling --- */
+.login-body {
+    padding-top: 0; /* No extra padding for the fixed navbar */
+    background-color: #DAF5FF; /* Full page background color */
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 0;
+}
+
+.login-box {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+}
+.login-box h2 {
+    color: #176B87;
+    margin-bottom: 1.5rem;
+}
+.login-box form {
+    display: flex;
+    flex-direction: column;
+}
+.login-box label {
+    text-align: left;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+.login-box input,
+.login-box select,
+.login-box button {
+    padding: 12px;
+    margin-bottom: 1.2rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+.login-box button {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.login-box button:hover {
+    background-color: #0056b3;
+}
+.login-box p {
+    margin-top: 1rem;
+}
+.login-box a {
+    color: #007bff;
+    text-decoration: none;
+}
+.hidden {
+    display: none;
+}
+
+/* --- Toast Notification Styling --- */
+.toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 30px;
+    opacity: 0;
+    transition: opacity 0.5s, bottom 0.5s;
+}
+
+.toast.show {
+    visibility: visible;
+    bottom: 50px;
+    opacity: 1;
+}
+
+.toast.error {
+    background-color: #dc3545; /* Red background for error messages */
+}
+
+/* --- Professional Footer --- */
+.footer {
+    background-color: #112A46;
+    color: white;
+    padding: 3rem 0;
+    font-size: 0.9rem;
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-column h4 {
+    position: relative;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: #DAF5FF;
+}
+
+.footer-column h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 50px;
+    height: 2px;
+    background-color: #007bff;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: white;
+}
+
+.contact-us p, .contact-us a {
+    color: #ccc;
+    margin: 5px 0;
+    text-decoration: none;
+}
+
+.contact-us a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #444;
+}

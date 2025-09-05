@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | HMS</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">HMS</div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-content="dashboard-content">Dashboard</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-content="patient-dropdown">
+                            Patients
+                            <span class="dropdown-icon">▼</span>
+                        </a>
+                        <ul class="dropdown-menu" id="patient-dropdown">
+                            <li><a href="#" class="nav-link" data-content="register-patient-content">Register Patient</a></li>
+                            <li><a href="#" class="nav-link" data-content="view-patients-content">View Patients</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#" class="nav-link" data-content="employees-content">Employees</a></li>
+                    <li><a href="#" class="nav-link" data-content="pharmacy-content">Pharmacy</a></li>
+                    <li><a href="#" class="nav-link" data-content="accounting-content">Accounting</a></li>
+                    <li class="logout-link"><a href="#" id="logout-button">Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h2>Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <input type="text" placeholder="Search...">
+                    <button class="search-button">Search</button>
+                    <div class="user-profile">
+                        <span class="username">System Administrator</span>
+                        <img src="user-placeholder.png" alt="User" class="user-avatar">
+                    </div>
+                </div>
+            </header>
+
+            <div id="content-area">
+                <div id="dashboard-content" class="content active">
+                    <div class="cards">
+                        <div class="card">
+                            <h3>Total Patients</h3>
+                            <p>1200</p>
+                        </div>
+                        <div class="card">
+                            <h3>Doctors</h3>
+                            <p>50</p>
+                        </div>
+                        <div class="card">
+                            <h3>Appointments</h3>
+                            <p>250</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="register-patient-content" class="content hidden">
+                    <h2>Register New Patient</h2>
+                    <div class="patient-section-wrapper">
+                        <div class="patient-form-column">
+                            <form id="register-patient-form">
+                                <div class="form-group">
+                                    <label for="patientName">Patient Name:</label>
+                                    <input type="text" id="patientName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="age">Age:</label>
+                                    <input type="text" id="age" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="studentId">Student ID / Roll:</label>
+                                    <input type="text" id="studentId" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="department">Department:</label>
+                                    <input type="text" id="department" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="session">Session:</label>
+                                    <input type="text" id="session" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="todaysDate">Date:</label>
+                                    <input type="text" id="todaysDate" readonly>
+                                </div>
+                                <button type="submit">Generate Prescription</button>
+                            </form>
+                        </div>
+
+                        <div class="prescription-preview-column">
+                            <div id="prescription-preview" class="prescription-container">
+                                <div class="prescription-header">
+                                    <div class="left-info">
+                                        <h1>"Bethar Daan"</h1>
+                                        <p>Medical Center</p>
+                                        <p>Jatiya Kabi Kazi Nazrul Islam University</p>
+                                        <p>Trishal, Mymensingh.</p>
+                                    </div>
+                                    <div class="logo-container">
+                                        <img src="jkkniu_logo.png" alt="JKKNIU Logo">
+                                    </div>
+                                    <div class="right-info">
+                                        <h1>"ব্যথার দান"</h1>
+                                        <p>চিকিৎসা কেন্দ্র</p>
+                                        <p>জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয়</p>
+                                        <p>ত্রিশাল, ময়মনসিংহ।</p>
+                                    </div>
+                                </div>
+                                <div class="prescription-info">
+                                    <span><b>Name:</b> ..............................................</span>
+                                    <span><b>Age:</b> ...................</span> <span><b>Roll:</b> ...................</span>
+                                    <span><b>Dept:</b> .........................</span>
+                                    <span><b>Session:</b> ....................</span>
+                                    <span><b>Date:</b> ..................</span>
+                                </div>
+                                <div class="prescription-body">
+                                    <p style="font-size: 1.5rem;">Rx.</p>
+                                    <br>
+                                    <br>
+                                </div>
+                                <div class="prescription-footer">
+                                    <hr style="border: 1px solid #000; width: 100%;">
+                                    <p style="margin-top: 5px;">... দিন-সপ্তাহ-মাস পর ব্যবস্থাপত্র সাথে নিয়ে আসবেন।</p>
+                                    <div class="footer-link-group">
+                                        <span>Web: www.jkkniu.edu.bd</span>
+                                        <span>E-mail: ins.jkkniu@gmail.com</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="printButton" class="print-button hidden">Print Prescription</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-patients-content" class="content hidden">
+                    <h2>View Patients</h2>
+                    <p>Patient list will be displayed here.</p>
+                </div>
+                <div id="employees-content" class="content hidden">
+                    <h2>Employees Management</h2>
+                    <p>Employee details will be displayed here.</p>
+                </div>
+                <div id="pharmacy-content" class="content hidden">
+                    <h2>Pharmacy Management</h2>
+                    <p>Pharmacy details will be displayed here.</p>
+                </div>
+                <div id="accounting-content" class="content hidden">
+                    <h2>Accounting</h2>
+                    <p>Accounting details will be displayed here.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
